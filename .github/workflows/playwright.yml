@@ -2,8 +2,8 @@ name: Playwright Tests
 on:
   pull_request:
     branches: [ main, master ]
-  # schedule:
-  #   - cron: '30 20 * * *' # UTC time -> 2 AM IST 
+  schedule:
+    - cron: '00 01 * * 1' # UTC time 
   workflow_dispatch:       # Allows manual trigger from GitHub UI
 permissions:
   contents: read
