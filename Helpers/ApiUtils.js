@@ -1,3 +1,5 @@
+import { expect } from '@playwright/test';
+
 export class ApiUtils{
 
     constructor(apiContext,loginPayload){  
@@ -5,7 +7,7 @@ export class ApiUtils{
         this.loginPayload = loginPayload;
     };
 
-    async getToken(){
+    async getLoginResponseJson(){
         // Login using API    
         const loginResponse = await this.apiContext.post(
                                                         "https://rahulshettyacademy.com/api/ecom/auth/login",
@@ -13,58 +15,71 @@ export class ApiUtils{
                                                             data: this.loginPayload,
                                                         },
                                                     );
+        await expect(loginResponse.ok()).toBeTruthy();      
+        await expect(loginResponse.status()).toBe(200);                                       
         const loginResponseJson = await loginResponse.json();
-        const token = loginResponseJson.token;
-        return token;
+        return loginResponseJson;
 
     }
 
-    async createOrder(createOrderPayload){
-
-        let response = {};
-        response.token = await this.getToken();        
-        // Create Order using API
-        const createOrderResponse = await this.apiContext.post(
-                                                            'https://rahulshettyacademy.com/api/ecom/order/create-order',
-                                                            {
-                                                                data:createOrderPayload,
-                                                                headers:{
-                                                                            'Authorization' : response.token ,
-                                                                            'Content-Type' : 'application/json',
-
-                                                                        }
-                                                            }
-                                                        );
-        const createOrderResponseJson = await createOrderResponse.json();
-        const orderId = createOrderResponseJson.orders[0];
-        console.log(createOrderResponseJson);
-        console.log('orderId : '+ orderId);
-        response.orderId = orderId;
-        return response;
+    async getSpecificProductDetail(token,itemName){
+            // Get a product detail
+            const products = await this.apiContext.post('/api/ecom/product/get-all-products', {
+                headers: { Authorization: token},
+                data: { productName: itemName },
+            });
+            const productsResponseJson = await products.json();
+            const product = productsResponseJson.data[0];
+            return product;
     }
 
-   async addToCart(addToCartPayload){
+   async addToCart(userId,product,token){
 
-        let response = {};
-        response.token = await this.getToken();
-        
-        // Add To cart using API
+        // 1. Build the payload and call add-to-cart
+            const addToCartPayload = {
+                                        _id: userId,
+                                        product: product,
+                                    };
+
+        // 2. Add To cart using API
         const addToCartResponse = await this.apiContext.post(
                                                             'https://rahulshettyacademy.com/api/ecom/user/add-to-cart',
                                                             {
                                                                 data:addToCartPayload,
                                                                 headers:{
-                                                                            'Authorization' : response.token ,
+                                                                            'Authorization' : token ,
                                                                             'Content-Type' : 'application/json',
 
                                                                         }
                                                             }
                                                         );
+        await expect(addToCartResponse.ok()).toBeTruthy();      
+        await expect(addToCartResponse.status()).toBe(200);                                                          
         const addToCartResponseJson = await addToCartResponse.json();
-        const message =addToCartResponseJson.message;
-        console.log(addToCartResponseJson);
-        response.message = message;
-        return response;
+        console.log("addToCartResponseJson - ",addToCartResponseJson);
+        const message = addToCartResponseJson.message;
+        return message;
     }
 
+    async removeFromCart(userId,productId,token){       
+        
+         // remove from cart using API
+        const removeFromCartResponse = await this.apiContext.delete(
+                                                            `https://rahulshettyacademy.com/api/ecom/user/remove-from-cart/${userId}/${productId}`,
+                                                            {
+                                                             
+                                                                headers:{
+                                                                            'Authorization' : token ,
+                                                                            'Content-Type' : 'application/json',
+
+                                                                        }
+                                                            }
+                                                        );
+        await expect(removeFromCartResponse.ok()).toBeTruthy();      
+        await expect(removeFromCartResponse.status()).toBe(200);                                                          
+        const removeFromCartResponseJson = await removeFromCartResponse.json();
+        console.log("removeFromCartResponseJson - ",removeFromCartResponseJson);
+        const message = removeFromCartResponseJson.message;       
+        return message;
+    }
 }

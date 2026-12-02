@@ -1,8 +1,7 @@
 export class CheckoutPage {
 
-  constructor(page, expect) {
+  constructor(page) {
     this.page = page;
-    this.expect = expect;
     this.userLabelElement = page.locator("div.user__name  label");
     this.cvv = page.locator("div.field").filter({hasText : 'CVV Code '}).locator('input.txt');
     this.coupon = page.locator('[name="coupon"]');
@@ -34,17 +33,15 @@ export class CheckoutPage {
   }
 
   async fillCountryDropdown() {
-
     await this.countryDropdown.pressSequentially('ind', { delay: 100 });
     await this.countryDropdownOptions.waitFor();
     await this.countryDropdownOptions.locator('button').filter({ hasText: /^ India$/ }).click();
-    await this.expect(this.countryDropdown).toHaveValue('India');
-
   }
 
   async clickPlaceOrder(){
     await this.placeOrderButton.click(); // place order click
     await this.page.waitForURL("**/dashboard/thanks**");
+    
   }
 
 

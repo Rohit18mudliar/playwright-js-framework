@@ -11,7 +11,7 @@ export const test = base.extend({
                                                 const context = await browser.newContext();
                                                 const page = await context.newPage();
                                                 const poManager = new POManager(page,expect);
-                                                const loginPage = await poManager.getLoginPage();
+                                                const loginPage = poManager.getLoginPage();
                                                 await loginPage.goToLoginPage();
                                                 await loginPage.login(loginPayload.userEmail, loginPayload.userPassword);
                                                 await expect(page).toHaveTitle("Let's Shop");                                                

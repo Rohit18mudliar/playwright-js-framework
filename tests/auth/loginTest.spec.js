@@ -8,7 +8,7 @@ test("@Smoke Valid Login flow", async ({ page }) => {
 const username="testuser6@mail.com";
 const password = "Rahul@123";
 const poManager = new POManager(page,expect);
-const loginPage = await poManager.getLoginPage();
+const loginPage = poManager.getLoginPage();
 await loginPage.goToLoginPage();
 await loginPage.login(username,password);
 await expect(page).toHaveTitle("Let's Shop");
@@ -21,7 +21,7 @@ for(const dataset of dataJSON){
 
 test(`Invalid Login flow - ${dataset.name}`, async ({ page }) => {
     const poManager = new POManager(page,expect);
-    const loginPage = await poManager.getLoginPage();
+    const loginPage = poManager.getLoginPage();
     await loginPage.goToLoginPage();
     await loginPage.login(dataset.email,dataset.password);
     await expect(page.getByText(dataset.message)).toBeVisible();
