@@ -4,10 +4,8 @@ export function generatePhoneNumber() {
   for (let i = 0; i < 9; i++) {
     remaining += Math.floor(Math.random() * 10); // random digit 0-9
   }
-  return firstDigit + remaining;
+  return firstDigit + remaining; // eg. 7218366838
 }
-console.log(generatePhoneNumber()); // eg. 7218366838
-
 
 export function getRandomFutureDateTimeFormatted(  minDaysAhead = 1,  maxDaysAhead = 30,) {
   const daysAhead = Math.floor(Math.random() * (maxDaysAhead - minDaysAhead + 1)) + minDaysAhead;
@@ -20,14 +18,11 @@ export function getRandomFutureDateTimeFormatted(  minDaysAhead = 1,  maxDaysAhe
   const day = String(futureDate.getDate()).padStart(2, "0");
   const hours = String(futureDate.getHours()).padStart(2, "0");
   const minutes = String(futureDate.getMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day}T${hours}:${minutes}`;
+  return `${year}-${month}-${day}T${hours}:${minutes}`; //eg. 2026-11-22T22:19
 }
-console.log(getRandomFutureDateTimeFormatted());  //eg. 2026-11-22T22:19
 
-
-function futureDateValue() {
+export function futureDateValue() { 
   const date = new Date();
   date.setDate(date.getDate() + 7); // 7 days in the future
-  return date.toISOString().slice(0, 16); // Formats as YYYY-MM-DDTHH:mm for datetime-local inputs
+  return date.toISOString().slice(0, 16); // Formats as YYYY-MM-DDTHH:mm for datetime-local inputs eg. 2026-11-12T06:43
 }
-console.log(futureDateValue()); //eg. 2026-11-12T06:43

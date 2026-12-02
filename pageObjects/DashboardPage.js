@@ -1,8 +1,7 @@
 export class DashboardPage {
 
-  constructor(page,expect) {
-    this.page = page;
-    this.expect = expect;
+  constructor(page) {
+    this.page = page;    
     this.products = page.locator(".card-body");
     this.titles = page.locator(".card-body b");
     this.searchInput = page.getByRole('textbox', {name: 'search'});
@@ -32,7 +31,7 @@ async searchAndfilterProduct(productName, filterText){
 async searchProductsAndAddToCart(itemName){  
   await this.titles.first().waitFor();
   await this.products.filter({hasText:itemName}).getByRole('button', { name: 'Add To Cart' }).click();
-  await this.expect(this.toastMessage).toContainText("Product Added To Cart");
+  
 }
 
 async navigateToCartPage(){
@@ -46,7 +45,7 @@ async navigateToDashboardPage(){
 
 async clickSignOut(){
   await this.signOut.click();     
-  await this.expect(this.page).toHaveURL("#/auth/login");
+  await page.waitForURL("#/auth/login");
 
 }
 

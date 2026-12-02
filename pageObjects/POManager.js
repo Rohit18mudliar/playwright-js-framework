@@ -1,46 +1,44 @@
-import {LoginPage} from './LoginPage';
-import {DashboardPage} from './DashboardPage';
-import {CartPage} from './CartPage';
-import {CheckoutPage} from './CheckoutPage';
-import {ThankYouPage} from './ThankYouPage';
-import {OrderHistoryPage} from './OrderHistoryPage';
-import {OrderDetailsPage} from './OrderDetailsPage';
-
+import { LoginPage } from "./LoginPage";
+import { DashboardPage } from "./DashboardPage";
+import { CartPage } from "./CartPage";
+import { CheckoutPage } from "./CheckoutPage";
+import { ThankYouPage } from "./ThankYouPage";
+import { OrderHistoryPage } from "./OrderHistoryPage";
+import { OrderDetailsPage } from "./OrderDetailsPage";
 
 export class POManager {
-  constructor(page,expect) {
+  constructor(page) {
     this.page = page;
-    this.expect = expect;
     this.loginPage = new LoginPage(this.page);
-    this.dashboardPage = new DashboardPage(this.page, this.expect);
-    this.cartPage = new CartPage(this.page, this.expect);
-    this.checkoutPage = new CheckoutPage(this.page, this.expect);
-    this.thankYouPage = new ThankYouPage(this.page, this.expect);
-    this.orderHistoryPage = new OrderHistoryPage(this.page, this.expect);
-    this.orderDetailsPage = new OrderDetailsPage(this.page, this.expect);
+    this.dashboardPage = new DashboardPage(this.page);
+    this.cartPage = new CartPage(this.page);
+    this.checkoutPage = new CheckoutPage(this.page);
+    this.thankYouPage = new ThankYouPage(this.page);
+    this.orderHistoryPage = new OrderHistoryPage(this.page);
+    this.orderDetailsPage = new OrderDetailsPage(this.page);
   }
 
-  async getLoginPage() {
+  getLoginPage() {
     return this.loginPage;
   }
 
-  async getDashboardPage() {
+  getDashboardPage() {
     return this.dashboardPage;
   }
-  async getCartPage() {
+  getCartPage() {
     return this.cartPage;
   }
-  async getCheckoutPage() {
+  getCheckoutPage() {
     return this.checkoutPage;
   }
 
-  async getThankYouPage() {
+  getThankYouPage() {
     return this.thankYouPage;
   }
-  async getOrderHistoryPage() {
+  getOrderHistoryPage() {
     return this.orderHistoryPage;
   }
-  async getOrderDetailsPage() {
+  getOrderDetailsPage() {
     return this.orderDetailsPage;
   }
 }

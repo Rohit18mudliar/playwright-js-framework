@@ -1,7 +1,6 @@
 export class ThankYouPage {
-  constructor(page, expect) {
-    this.page = page;
-    this.expect = expect;
+  constructor(page) {
+    this.page = page;    
     this.items = page.getByRole('cell');
     this.orderIds = page.getByRole('cell').locator("label").filter({ hasText: /\|\s*[a-f0-9]{24}\s*\|/ });
     this.orderHistoryLink = page.getByText('Orders History Page');

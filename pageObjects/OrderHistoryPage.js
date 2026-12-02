@@ -1,13 +1,13 @@
 export class OrderHistoryPage {
-  constructor(page, expect) {
+  constructor(page) {
     this.page = page;
-    this.expect = expect;
+    
     this.rows = page.getByRole('row');
   }
 
 async clickViewButtonForOrderId(orderID){    
-    this.rows.filter({hasText:orderID}).getByRole('button',{name: 'View'}).click(); //Click view for orderid
-    await this.page.waitForURL("**/dashboard/order-details**");
+   await this.rows.filter({hasText:orderID}).getByRole('button',{name: 'View'}).click(); //Click view for orderid
+   await this.page.waitForURL("**/dashboard/order-details**");
 }
 
 async getOrderIdList(){
@@ -16,7 +16,7 @@ async getOrderIdList(){
 }
 
 async rowWithOrderId(orderID){
-return page.getByRole('row', { name: orderID });
+return this.page.getByRole('row', { name: orderID });
 }
 
 
