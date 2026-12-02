@@ -35,7 +35,7 @@ The tests run against the public practice app at <https://rahulshettyacademy.com
 ├── package.json                       # Scripts and dependencies
 ├── Helpers/
 │   ├── fixtures.js                    # Custom `authenticatedPage` fixture
-│   ├── ApiUtils.js                    # API login, create order, add to cart
+│   ├── ApiUtils.js                    # API login, product lookup, add/remove cart item, create order
 │   └── Utils.js                       # Random phone number and date helpers
 ├── pageObjects/
 │   ├── POManager.js                   # Creates and returns all page objects
@@ -65,7 +65,7 @@ Folders are organised by feature (`auth`, `catalog`, `cart`) with one `e2e` fold
 | Auth | `tests/auth/loginTest.spec.js` | Valid login; four invalid-login cases (wrong email, wrong password, empty email, empty password) driven from `LoginCases.json` | `@Smoke` on valid login |
 | Catalog | `tests/catalog/searchCatalogTest.spec.js` | Search and view a product; search with category filters | `@Smoke` |
 | Cart | `tests/cart/addToCartTest.spec.js` | Add an item (API login, token injected) and verify it in the cart | `@Smoke` |
-| Cart | `tests/cart/cartTest.spec.js` | Continue Shopping, Buy Now and Delete on a cart item, with the item added through the API | `@API` |
+| Cart | `tests/cart/cartTest.spec.js` | Continue Shopping, Buy Now and Delete on a cart item. Runs in serial mode on a shared cart item, added through the API before each test and removed through the API after it (the Delete test is tagged `@noCleanup` and skips that cleanup) | `@API` |
 | E2E | `tests/e2e/purchaseJourney.spec.js` | Login, add to cart, checkout with coupon and country, order confirmation, order history and details | `@Smoke` |
 
 ## Getting started
@@ -184,6 +184,7 @@ Opening `index.html` directly may show a blank page, so use the command above. J
 ## Design notes
 
 - **POManager** keeps every page object behind one entry point, so specs ask for pages instead of constructing them.
+- **Assertions live in specs, not page objects.** Page objects expose locators and actions only; tests own every `expect`, so each test shows what it verifies and page methods stay reusable.
 - **Fixtures** (`Helpers/fixtures.js`) hold shared setup. `authenticatedPage` logs in through the UI and closes its context after the test.
 - **Token injection**: API-assisted tests call `addInitScript` to put the auth token in `localStorage`, which avoids logging in through the UI each time.
 - **Data-driven tests**: the loop in `loginTest.spec.js` creates one uniquely titled test per entry in `LoginCases.json`.
