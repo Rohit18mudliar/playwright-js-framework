@@ -10,7 +10,7 @@ export const test = base.extend({
                                                 //login via UI
                                                 const context = await browser.newContext();
                                                 const page = await context.newPage();
-                                                const poManager = new POManager(page,expect);
+                                                const poManager = new POManager(page);
                                                 const loginPage = poManager.getLoginPage();
                                                 await loginPage.goToLoginPage();
                                                 await loginPage.login(loginPayload.userEmail, loginPayload.userPassword);
